@@ -78,3 +78,17 @@ exports.deleteEvent = async (req, res) => {
     }
 };
 
+exports.getEventById = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const eventDoc = await db.collection('events').doc(id).get();
+
+        if (!eventDoc.exists) {
+            return res.status(404).json({ message: "Event not found" });
+        }
+
+        res.status(200).json({ id: eventDoc.id, ...eventDoc.data() });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
